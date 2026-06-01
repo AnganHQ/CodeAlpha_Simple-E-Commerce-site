@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+        }
+
+        nav{
+            background:#111;
+            color:white;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:20px 60px;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .nav-links{
+            list-style:none;
+            display:flex;
+            gap:25px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+        }
+
+        .nav-links a:hover{
+            color:orange;
+        }
+        .heading{
+            text-align:center;
+            margin:50px 0 30px;
+        }
+
+        .heading h1{
+            font-size:45px;
+            margin-bottom:10px;
+        }
+
+        .heading p{
+            color:gray;
+        }
+
+        .product-container{
+
+            width:90%;
+            margin:auto;
+
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+
+            gap:30px;
+
+            padding-bottom:50px;
+        }
+
+        .product-card{
+
+            background:white;
+
+            border-radius:10px;
+
+            overflow:hidden;
+
+            box-shadow:0 5px 10px rgba(0,0,0,0.1);
+
+            transition:0.3s;
+        }
+
+        .product-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .product-card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .product-info{
+            padding:20px;
+            text-align:center;
+        }
+
+        .product-info h2{
+            margin-bottom:10px;
+        }
+
+        .price{
+            color:orange;
+            font-size:22px;
+            margin-bottom:15px;
+            font-weight:bold;
+        }
+
+        .description{
+            color:#555;
+            margin-bottom:20px;
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:center;
+            gap:10px;
+        }
+
+        .buttons button{
+
+            padding:10px 15px;
+
+            border:none;
+
+            border-radius:5px;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .details-btn{
+            background:#111;
+            color:white;
+        }
+
+        .details-btn:hover{
+            background:#333;
+        }
+
+        .cart-btn{
+            background:orange;
+            color:white;
+        }
+
+        .cart-btn:hover{
+            background:darkorange;
+        }
+
+        .modal{
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:100%;
+            height:100%;
+
+            background:rgba(0,0,0,0.7);
+
+            display:none;
+
+            justify-content:center;
+            align-items:center;
+
+            z-index:1000;
+        }
+
+        .modal-content{
+
+            background:white;
+
+            width:400px;
+
+            border-radius:10px;
+
+            overflow:hidden;
+
+            position:relative;
+
+            animation:popup 0.3s ease;
+        }
+
+        @keyframes popup{
+
+            from{
+                transform:scale(0.7);
+            }
+
+            to{
+                transform:scale(1);
+            }
+        }
+
+        .modal-content img{
+
+            width:100%;
+            height:300px;
+
+            object-fit:cover;
+        }
+
+        .modal-info{
+            padding:20px;
+            text-align:center;
+        }
+
+        .modal-info h2{
+            margin-bottom:10px;
+        }
+
+        .modal-price{
+            color:orange;
+            font-size:24px;
+            margin-bottom:15px;
+            font-weight:bold;
+        }
+
+        .close-btn{
+
+            position:absolute;
+
+            top:10px;
+            right:15px;
+
+            font-size:28px;
+
+            cursor:pointer;
+
+            color:white;
+        }
+
+        footer{
+            background:#111;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+        }
+
+    </style>
+
+</head>
+<body>
+    <nav>
+
+        <div class="logo">MyCart</div>
+
+        <ul class="nav-links">
+
+            <li><a href="/">Home</a></li>
+
+            <li><a href="/products">Products</a></li>
+
+            <li><a href="/cart">Cart</a></li>
+
+        </ul>
+
+    </nav>
+
+    <section class="heading">
+
+        <h1>Our Products</h1>
+
+        <p>Discover the best products at amazing prices.</p>
+
+    </section>
+
+    <section class="product-container">
+
+        <% products.forEach(product => { %>
+
+            <div class="product-card">
+
+                <img src="<%= product.image %>" alt="product">
+
+                <div class="product-info">
+
+                    <h2><%= product.name %></h2>
+
+                    <p class="price">$<%= product.price %></p>
+
+                    <div class="buttons">
+
+                        <button
+                        class="details-btn"
+
+                        onclick="openModal(
+                            '<%= product.name %>',
+                            '<%= product.price %>',
+                            '<%= product.image %>',
+                            '<%= product.description %>'
+                        )">
+
+                            Details
+
+                        </button>
+
+                        <form action="/add-cart/<%= product._id %>" method="POST">
+
+                            <button class="cart-btn">
+
+                                Add To Cart
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </section>
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">
+                &times;
+            </span>
+
+            <img id="modalImage">
+
+            <div class="modal-info">
+
+                <h2 id="modalName"></h2>
+
+                <p class="modal-price" id="modalPrice"></p>
+
+                <p id="modalDescription"></p>
+
+                <br>
+
+                <button class="cart-btn">
+
+                        Add To Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <p>© 2026 MyCart. All Rights Reserved.</p>
+
+    </footer>
+
+    <script>
+
+        function openModal(name, price, image, description){
+
+            document.getElementById('modalName').innerText = name;
+
+            document.getElementById('modalPrice').innerText = '$' + price;
+
+            document.getElementById('modalImage').src = image;
+
+            document.getElementById('modalDescription').innerText = description;
+
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+
+        function closeModal(){
+
+            document.getElementById('modal').style.display = 'none';
+        }
+
+
+        window.onclick = function(event){
+
+            const modal = document.getElementById('modal');
+
+            if(event.target == modal){
+
+                modal.style.display = 'none';
+            }
+        }
+
+    </script>
+
+</body>
+</html>

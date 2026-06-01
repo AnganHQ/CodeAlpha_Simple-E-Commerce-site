@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCart</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f5f5;
+        }
+
+        nav{
+            background:#111;
+            color:white;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:20px 60px;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .nav-links{
+            list-style:none;
+            display:flex;
+            gap:25px;
+        }
+
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:orange;
+        }
+
+        .hero{
+            height:70vh;
+
+            background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+            url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1400&auto=format&fit=crop');
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            text-align:center;
+            color:white;
+        }
+
+        .hero-content h1{
+            font-size:60px;
+            margin-bottom:20px;
+        }
+
+        .hero-content p{
+            font-size:20px;
+            margin-bottom:25px;
+        }
+
+        .hero-content button{
+            padding:14px 30px;
+            border:none;
+            background:orange;
+            color:white;
+            border-radius:5px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        .hero-content button a{
+            color:white;
+            text-decoration:none;
+        }
+
+        .products{
+            padding:60px;
+        }
+
+        .products h2{
+            text-align:center;
+            margin-bottom:40px;
+            font-size:40px;
+        }
+
+        .product-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .product-card{
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 5px 10px rgba(0,0,0,0.1);
+
+            transition:0.3s;
+        }
+
+        .product-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .product-card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .product-info{
+            padding:20px;
+            text-align:center;
+        }
+
+        .product-info h3{
+            margin-bottom:10px;
+        }
+
+        .price{
+            color:orange;
+            font-size:22px;
+            margin-bottom:15px;
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:center;
+            gap:10px;
+        }
+
+        .buttons button{
+            padding:10px 15px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .details-btn{
+            background:#111;
+            color:white;
+        }
+
+        .cart-btn{
+            background:orange;
+            color:white;
+        }
+
+        footer{
+            background:#111;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+        }
+
+    </style>
+</head>
+<body>
+    <nav>
+
+        <div class="logo">MyCart</div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/products">Products</a></li>
+            <li><a href="/cart">Cart</a></li>
+        </ul>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Upgrade Your Style</h1>
+
+            <p>Discover trendy products at unbeatable prices.</p>
+
+            <button><a href="/products">Shop Now</a></button>
+
+        </div>
+
+    </section>
+
+    <section class="products">
+
+        <h2>Featured Products</h2>
+
+        <div class="product-container">
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="product-info">
+
+                    <h3>Sneakers</h3>
+
+                    <p class="price">$89</p>
+
+                    <div class="buttons">
+
+                        <button class="details-btn">
+                            Details
+                        </button>
+
+                        <button class="cart-btn">
+                            Add To Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="product-info">
+
+                    <h3>Smart Watch</h3>
+
+                    <p class="price">$120</p>
+
+                    <div class="buttons">
+
+                        <button class="details-btn">
+                            Details
+                        </button>
+
+                        <button class="cart-btn">
+                            Add To Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="product-info">
+
+                    <h3>Headphones</h3>
+
+                    <p class="price">$65</p>
+
+                    <div class="buttons">
+
+                        <button class="details-btn">
+                            Details
+                        </button>
+
+                        <button class="cart-btn">
+                            Add To Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <p>© 2026 MyCart. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

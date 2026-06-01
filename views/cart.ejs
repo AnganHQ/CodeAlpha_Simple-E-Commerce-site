@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+        }
+
+        nav{
+            background:#111;
+            color:white;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:20px 60px;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .nav-links{
+            list-style:none;
+            display:flex;
+            gap:25px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+        }
+
+        .nav-links a:hover{
+            color:orange;
+        }
+
+        .heading{
+            text-align:center;
+            margin:40px 0;
+        }
+
+        .heading h1{
+            font-size:45px;
+        }
+
+        .cart-container{
+            width:85%;
+            margin:auto;
+            margin-bottom:50px;
+        }
+
+        .cart-item{
+
+            background:white;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:20px;
+
+            padding:20px;
+
+            border-radius:10px;
+
+            margin-bottom:20px;
+
+            box-shadow:0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .cart-item img{
+
+            width:150px;
+            height:150px;
+
+            object-fit:cover;
+
+            border-radius:10px;
+        }
+
+        .cart-info{
+            flex:1;
+        }
+
+        .cart-info h2{
+            margin-bottom:10px;
+        }
+
+        .price{
+            color:orange;
+            font-size:22px;
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+
+        .description{
+            color:#555;
+        }
+
+        .remove-btn{
+
+            background:red;
+
+            color:white;
+
+            border:none;
+
+            padding:10px 15px;
+
+            border-radius:5px;
+
+            cursor:pointer;
+        }
+
+        .remove-btn:hover{
+            background:darkred;
+        }
+
+        .total-section{
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:10px;
+
+            text-align:center;
+
+            box-shadow:0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .total-section h2{
+            margin-bottom:20px;
+        }
+
+        .checkout-btn{
+
+            background:orange;
+
+            color:white;
+
+            border:none;
+
+            padding:15px 25px;
+
+            border-radius:5px;
+
+            cursor:pointer;
+
+            font-size:16px;
+        }
+
+        .checkout-btn:hover{
+            background:darkorange;
+        }
+
+        .empty-cart{
+
+            text-align:center;
+
+            margin-top:80px;
+        }
+
+        .empty-cart h2{
+            margin-bottom:20px;
+        }
+
+        .empty-cart a{
+
+            text-decoration:none;
+
+            background:orange;
+
+            color:white;
+
+            padding:12px 20px;
+
+            border-radius:5px;
+        }
+
+        footer{
+            background:#111;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <nav>
+
+        <div class="logo">MyCart</div>
+
+        <ul class="nav-links">
+
+            <li><a href="/">Home</a></li>
+
+            <li><a href="/products">Products</a></li>
+
+            <li><a href="/cart">Cart</a></li>
+
+        </ul>
+
+    </nav>
+
+    <section class="heading">
+
+        <h1>Your Cart</h1>
+
+    </section>
+
+    <% if(cart.length === 0){ %>
+
+        <div class="empty-cart">
+
+            <h2>Your cart is empty.</h2>
+
+            <a href="/products">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+    <section class="cart-container">
+
+        <% let total = 0; %>
+
+        <% cart.forEach((product, index) => { %>
+
+            <% total += product.price; %>
+
+            <div class="cart-item">
+
+                <img src="<%= product.image %>" alt="product">
+
+                <div class="cart-info">
+
+                    <h2><%= product.name %></h2>
+
+                    <p class="price">
+
+                        $<%= product.price %>
+
+                    </p>
+
+                    <p class="description">
+
+                        <%= product.description %>
+
+                    </p>
+
+                </div>
+
+                <a href="/remove/<%= index %>">
+
+                    <button class="remove-btn">
+
+                        Remove
+
+                    </button>
+
+                </a>
+
+            </div>
+
+        <% }) %>
+
+        <div class="total-section">
+
+            <h2>
+
+                Total: $<%= total %>
+
+            </h2>
+            
+            <a href="/checkout">
+                <button class="checkout-btn">
+
+                    Checkout
+
+                </button>
+            </a>
+
+        </div>
+
+    </section>
+
+    <% } %>
+
+    <footer>
+
+        <p>© 2026 MyCart. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>
